@@ -6,7 +6,11 @@ import {
   MusicFreePermissionScope,
 } from '@prisma/client';
 
-describe('MusicFree Database Behavior & Integrity', () => {
+// Integration suite: needs a live database (and worker tooling). Opt in with RUN_INTEGRATION_TESTS=1.
+const describeIntegration =
+  process.env.RUN_INTEGRATION_TESTS === '1' ? describe : describe.skip;
+
+describeIntegration('MusicFree Database Behavior & Integrity', () => {
   let prisma: PrismaService;
 
   beforeAll(async () => {

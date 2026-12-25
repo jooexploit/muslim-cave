@@ -2,9 +2,15 @@ import { VideoProcessingService } from './video-processing.service';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
-import { spawn } from 'child_process';
+import { spawn, spawnSync } from 'child_process';
 
-describe('VideoProcessingService', () => {
+// Integration suite: probes/renders real video with ffmpeg/ffprobe.
+const hasFfmpeg =
+  spawnSync('ffmpeg', ['-version']).status === 0 &&
+  spawnSync('ffprobe', ['-version']).status === 0;
+const describeVideo = hasFfmpeg ? describe : describe.skip;
+
+describeVideo('VideoProcessingService', () => {
   let service: VideoProcessingService;
   const tempDir = path.join(os.tmpdir(), `video_test_${Date.now()}`);
 

@@ -24,7 +24,11 @@ import {
   MusicFreePermissionScope,
 } from '@prisma/client';
 
-describe('MusicFreeWorkerService End-to-End Processing', () => {
+// Integration suite: needs a live database (and worker tooling). Opt in with RUN_INTEGRATION_TESTS=1.
+const describeIntegration =
+  process.env.RUN_INTEGRATION_TESTS === '1' ? describe : describe.skip;
+
+describeIntegration('MusicFreeWorkerService End-to-End Processing', () => {
   let module: TestingModule;
   let worker: MusicFreeWorkerService;
   let prisma: PrismaService;

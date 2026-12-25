@@ -6,7 +6,13 @@ import { spawnSync } from 'child_process';
 import { SilenceTrimmingService } from './silence-trimming.service';
 import { AudioValidationService } from './audio-validation.service';
 
-describe('SilenceTrimmingService', () => {
+// Integration suite: generates audio with python3 and processes it with ffmpeg.
+const hasAudioTools =
+  spawnSync('python3', ['--version']).status === 0 &&
+  spawnSync('ffmpeg', ['-version']).status === 0;
+const describeAudio = hasAudioTools ? describe : describe.skip;
+
+describeAudio('SilenceTrimmingService', () => {
   let service: SilenceTrimmingService;
   let validationService: AudioValidationService;
   const workspaceRoot = path.resolve(__dirname, '..', '..', '..', '..');

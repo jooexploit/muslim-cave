@@ -21,6 +21,9 @@ describe('StreamService', () => {
       audioItem: {
         findFirst: jest.fn(),
       },
+      musicFreeAsset: {
+        findUnique: jest.fn().mockResolvedValue(null),
+      },
     };
 
     storageService = {
@@ -143,8 +146,8 @@ describe('StreamService', () => {
       prismaService.audioItem.findFirst.mockResolvedValue(mockItem);
 
       const result = await service.resolvePlayableItem('item-1');
-      expect(result.item.id).toBe('item-1');
-      expect(result.source.id).toBe('source-1');
+      expect(result.item?.id).toBe('item-1');
+      expect(result.source).toMatchObject({ id: 'source-1' });
     });
   });
 
