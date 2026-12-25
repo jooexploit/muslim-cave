@@ -1,27 +1,164 @@
+<div align="center">
+
+<img src="docs/assets/cover.png" alt="Muslim Cave — كهف المسلم" width="100%" />
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/brand/logo-horizontal-on-dark.png" />
+  <img src="apps/web/public/brand/logo-horizontal-on-light.png" alt="Muslim Cave logo" width="340" />
+</picture>
+
 # Muslim Cave — كهف المسلم
 
-> **One place. Every meaningful Islamic listen.**
+### One place. Every meaningful Islamic listen.
 
-منصة استماع إسلامية صوتية (Audio-first PWA): تلاوات قرآن بالسورة والقارئ والرواية،
-محاضرات، بودكاست، سلاسل، أذكار وأدعية، رقية، أناشيد، وراديو مباشر — مع مشغّل ثابت،
-مفضلة وقوائم تشغيل ومتابعة استماع، ولوحة تحكم (Admin CMS) بحماية TOTP، وتسجيل دخول
-بتيليجرام، وميزة **Music-Free** لإزالة الموسيقى من الملفات والروابط بالذكاء الاصطناعي
-(بدعوة فقط / Invite-only).
+منصة استماع إسلامية صوتية متكاملة — تلاوات، محاضرات، بودكاست، أذكار، رقية، أناشيد، وراديو مباشر، في مكان واحد هادئ من غير تشتيت.
 
-> شرح التشغيل خطوة بخطوة موجود في **[RUNNING.md](RUNNING.md)**، وده الملف اللي ترجعله
-> لو عايز تشغّل المشروع من الصفر.
+*An audio-first Islamic streaming PWA: Quran recitations, lectures, podcasts, series, adhkar, ruqyah, nasheeds and live radio — in one calm place.*
 
-## التشغيل السريع (أمر واحد)
+<br />
+
+[![CI](https://github.com/jooexploit/muslim-cave/actions/workflows/ci.yml/badge.svg)](https://github.com/jooexploit/muslim-cave/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/jooexploit/muslim-cave?style=flat&color=1ED760)](https://github.com/jooexploit/muslim-cave/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/jooexploit/muslim-cave?color=1ED760)](https://github.com/jooexploit/muslim-cave/commits/main)
+[![License](https://img.shields.io/badge/license-all%20rights%20reserved-121212)](LICENSE)
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-FF4438?logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+
+**[دليل التشغيل](RUNNING.md)** · **[الأمان](SECURITY.md)** · **[المساهمة](CONTRIBUTING.md)** · **[الإبلاغ عن مشكلة](https://github.com/jooexploit/muslim-cave/issues)**
+
+</div>
+
+---
+
+## 📑 المحتويات
+
+- [📸 لقطات من التطبيق](#screenshots)
+- [✨ المميزات](#features)
+- [🛠️ التقنيات](#tech-stack)
+- [🚀 التشغيل السريع](#quick-start)
+- [🏗️ المعمارية والخدمات](#architecture)
+- [⚙️ الإعدادات](#configuration)
+- [💻 التطوير المحلي](#development)
+- [🎧 Music-Free](#music-free)
+- [📁 هيكل المشروع](#structure)
+- [🩹 حل المشاكل](#troubleshooting)
+- [🔒 الحماية والمساهمة والترخيص](#license)
+
+---
+
+<a id="screenshots"></a>
+
+## 📸 لقطات من التطبيق / Screenshots
+
+<div align="center">
+  <img src="docs/assets/screenshots/desktop-home.png" alt="الصفحة الرئيسية — Home" width="100%" />
+  <br />
+  <sub><b>الصفحة الرئيسية</b> — تلاوة مميزة وتصنيفات الاستماع · <i>Home</i></sub>
+</div>
+
+<br />
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/desktop-explore.png" alt="الاستكشاف — Explore" width="100%" />
+      <br /><sub><b>الاستكشاف</b> · <i>Explore</i></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/desktop-surahs.png" alt="فهرس السور — Surah Index" width="100%" />
+      <br /><sub><b>فهرس السور الـ114</b> · <i>Surah Index</i></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/desktop-music-free.png" alt="Music-Free — إزالة الموسيقى" width="100%" />
+      <br /><sub><b>Music-Free</b> — إزالة الموسيقى (بدعوة فقط) · <i>Invite-only</i></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/screenshots/desktop-library.png" alt="المكتبة — Library" width="100%" />
+      <br /><sub><b>المكتبة</b> — المفضلة وقوائم التشغيل · <i>Library</i></sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/assets/screenshots/mobile-home.png" alt="الرئيسية على الموبايل" width="100%" />
+      <br /><sub><b>الرئيسية</b> · <i>Mobile Home</i></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/screenshots/mobile-explore.png" alt="الاستكشاف على الموبايل" width="100%" />
+      <br /><sub><b>الاستكشاف</b> · <i>Mobile Explore</i></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/assets/screenshots/mobile-surahs.png" alt="فهرس السور على الموبايل" width="100%" />
+      <br /><sub><b>فهرس السور</b> · <i>Mobile Surahs</i></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+<a id="features"></a>
+
+## ✨ المميزات / Features
+
+| | الميزة | الوصف |
+| --- | --- | --- |
+| 📖 | **تلاوات القرآن الكريم** | تصفح بالسورة (114 سورة) والقارئ والرواية، مع بحث بالعربي والإنجليزي |
+| 🎙️ | **محاضرات وبودكاست وسلاسل** | دروس ومواعظ وسلاسل قرآنية صوتية منظمة بالتصنيفات |
+| 🤲 | **أذكار وأدعية ورقية** | أذكار صوتية ورقية شرعية للاستماع اليومي |
+| 🕊️ | **أناشيد إسلامية** | أناشيد مختارة في قسم مستقل |
+| 📻 | **راديو مباشر** | إذاعات إسلامية مباشرة، منها إذاعة القرآن الكريم من القاهرة |
+| 🎧 | **Music-Free** | إزالة الموسيقى وفصل الأصوات بالذكاء الاصطناعي من الملفات والروابط — بدعوة فقط |
+| ▶️ | **مشغّل ثابت** | مشغّل صوت يفضل شغال وانت بتتنقل بين الصفحات |
+| ❤️ | **مكتبتك الشخصية** | مفضلة، قوائم تشغيل، متابعة استماع، وحفظ للاستماع دون اتصال |
+| 👤 | **استماع كضيف + تيليجرام** | اسمع فورًا من غير حساب، أو سجّل دخولك بتيليجرام |
+| 🛡️ | **لوحة تحكم آمنة** | Admin CMS لإدارة المحتوى، محمية بمصادقة ثنائية TOTP |
+| 📱 | **PWA** | تجربة تطبيق على الموبايل والديسكتوب من المتصفح مباشرة |
+
+---
+
+<a id="tech-stack"></a>
+
+## 🛠️ التقنيات / Tech Stack
+
+| الطبقة | التقنية |
+| --- | --- |
+| الواجهة | Next.js (App Router, Standalone) + React + Tailwind CSS — PWA |
+| الـ API | NestJS + Prisma ORM |
+| قاعدة البيانات | PostgreSQL 16 |
+| الطوابير والحالة | Redis 7 + BullMQ |
+| عامل Music-Free | NestJS Worker + Python + audio-separator + PyTorch (CPU) |
+| التخزين | Docker volumes محليًا، أو MinIO (S3-compatible) اختياريًا |
+| البوابة | Nginx (Reverse Proxy + كاش + هيدرز حماية) |
+| إدارة الحزم | pnpm Workspaces (Monorepo) + TypeScript |
+| التشغيل | Docker Compose — أمر واحد `./run.sh` |
+
+---
+
+<a id="quick-start"></a>
+
+## 🚀 التشغيل السريع (أمر واحد)
 
 المتطلبات: [Docker](https://docs.docker.com/get-docker/) مع إضافة Compose.
 
 ```bash
-git clone git@github.com:jooexploit/muslim-cave.git
+git clone https://github.com/jooexploit/muslim-cave.git
 cd muslim-cave
 ./run.sh
 ```
 
 > لو صلاحية التنفيذ ضاعت لأي سبب: `bash run.sh` بيشتغل زيها بالظبط.
+> شرح التشغيل خطوة بخطوة موجود في **[RUNNING.md](RUNNING.md)**، وده الملف اللي ترجعله لو عايز تشغّل المشروع من الصفر.
 
 السكريبت هيعمل الآتي لوحده:
 
@@ -53,7 +190,11 @@ make run                     # نفس ./run.sh
 make logs / make ps / make stop
 ```
 
-## المعمارية والخدمات
+---
+
+<a id="architecture"></a>
+
+## 🏗️ المعمارية والخدمات
 
 المشروع Monorepo بـ pnpm وTypeScript، وبيشتغل كله بـ Docker Compose:
 
@@ -72,7 +213,11 @@ make logs / make ps / make stop
 و`images_storage`)، وقاعدة البيانات وRedis على volumes برضه، فالبيانات بتفضل
 بعد `docker compose down` (وتمسح بس بـ `docker compose down -v`).
 
-## الإعدادات (`.env`)
+---
+
+<a id="configuration"></a>
+
+## ⚙️ الإعدادات (`.env`)
 
 انسخ القالب وعدّله، أو سيب `./run.sh` يعمله:
 
@@ -99,7 +244,11 @@ cp .env.example .env
 > القيم اللي في `.env.example` مجرد أمثلة، و`run.sh` بيستبدل الأسرار بقيم
 > عشوائية قوية عند أول تشغيل.
 
-## التطوير المحلي (من غير Docker للكود)
+---
+
+<a id="development"></a>
+
+## 💻 التطوير المحلي (من غير Docker للكود)
 
 المتطلبات: Node.js 20 (فيه `.nvmrc`) وpnpm (الإصدار مثبّت في `package.json`).
 
@@ -113,7 +262,7 @@ docker compose up -d postgres redis
 # متغيرات التطوير للـ API (عدّل الباسورد حسب .env بتاعك):
 export DATABASE_URL="postgresql://postgres:<password>@localhost:5432/muslim_cave?schema=public"
 export REDIS_HOST=localhost REDIS_PORT=6379 REDIS_PASSWORD=<password>
-export JWT_SECRET=<dev-secret> ADMIN_API_KEY=<dev-key>
+export JWT_SECRET=<strong-random-secret>
 
 pnpm --filter @muslim-cave/api prisma:generate
 pnpm --filter @muslim-cave/api prisma:migrate:dev
@@ -141,7 +290,11 @@ pnpm --filter @muslim-cave/api admin:manage -- --create \
   --email you@example.com --username you --password '<strong-password>'
 ```
 
-## Music-Free (العامل)
+---
+
+<a id="music-free"></a>
+
+## 🎧 Music-Free (العامل)
 
 خدمة `worker` مسؤولة عن فصل الأصوات وإزالة الموسيقى. الصورة بتاعتها بتثبّت
 Python و`audio-separator` وPyTorch (CPU) وقت البناء، والموديلات بتتخزن في
@@ -149,7 +302,11 @@ volume اسمه `model_cache` فمش هتتنزّل كل مرة. الميزة ن
 داخل التطبيق، وفيه حدود حجم ومدة وكوتا يومية قابلة للظبط بمتغيرات بيئة
 (شوف القسم الاختياري في `.env.example` وكود `apps/api/src/music-free`).
 
-## هيكل المشروع
+---
+
+<a id="structure"></a>
+
+## 📁 هيكل المشروع
 
 ```text
 muslim-cave/
@@ -159,6 +316,7 @@ muslim-cave/
 ├── packages/
 │   └── types/          # أنواع TypeScript مشتركة
 ├── deploy/nginx/       # إعدادات Nginx
+├── docs/assets/        # كفر وسكرينات الريدمي
 ├── Dockerfile          # بناء متعدد المراحل (api / worker / web / migrator)
 ├── docker-compose.yml  # كل الخدمات
 ├── run.sh              # تشغيل بأمر واحد
@@ -173,7 +331,11 @@ muslim-cave/
 > (الصوتيات والموديلات وقواعد البيانات) مش مرفوعة — بتتولّد/تتنزّل وقت
 > التثبيت والبناء والتشغيل.
 
-## حل المشاكل بسرعة
+---
+
+<a id="troubleshooting"></a>
+
+## 🩹 حل المشاكل بسرعة
 
 - **`port is already allocated`**: البورت مستخدم. غيّر `HTTP_PORT` في `.env`
   (مثلًا 8081) وشغّل تاني.
@@ -187,12 +349,27 @@ muslim-cave/
   بعده بيستخدم الكاش.
 - تفاصيل أكتر في **[RUNNING.md](RUNNING.md)**.
 
-## الحماية والمساهمة والترخيص
+---
+
+<a id="license"></a>
+
+## 🔒 الحماية والمساهمة والترخيص
 
 - ثغرة أو مشكلة أمنية؟ شوف **[SECURITY.md](SECURITY.md)** وبلّغ بشكل خاص،
   ما تفتحش Issue عامة.
 - عايز تساهم؟ شوف **[CONTRIBUTING.md](CONTRIBUTING.md)** و
   **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)**.
 - سجل التغييرات في **[CHANGELOG.md](CHANGELOG.md)**.
-- الترخيص: **[LICENSE](LICENSE)** — كل الحقوق محفوظة لصاحب المشروع
-  (مشروع خاص، مش مفتوح المصدر).
+- الترخيص: **[LICENSE](LICENSE)** — كل الحقوق محفوظة لصاحب المشروع.
+
+---
+
+<div align="center">
+
+<img src="apps/web/public/brand/symbol-green-badge.png" alt="Muslim Cave" width="72" />
+
+**Muslim Cave — كهف المسلم**
+
+*One place. Every meaningful Islamic listen.*
+
+</div>
