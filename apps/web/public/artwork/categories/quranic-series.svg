@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="cat-series-bg" cx="70%" cy="30%" r="90%">
+      <stop offset="0%" stop-color="#451a03" />
+      <stop offset="45%" stop-color="#2a0f02" />
+      <stop offset="80%" stop-color="#190901" />
+      <stop offset="100%" stop-color="#0c0400" />
+    </radialGradient>
+
+    <!-- Bronze / Warm Copper Highlight Gradient -->
+    <linearGradient id="series-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="35%" stop-color="#f97316" />
+      <stop offset="70%" stop-color="#c2410c" />
+      <stop offset="100%" stop-color="#7c2d12" />
+    </linearGradient>
+
+    <!-- Amber Gold Accent -->
+    <linearGradient id="series-amber-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#a16207" />
+    </linearGradient>
+
+    <!-- Card Shadow -->
+    <filter id="cat-shadow-series" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+
+    <filter id="series-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="500" rx="24" fill="url(#cat-series-bg)" />
+
+  <!-- Outer Bronze Ambient Glow -->
+  <circle cx="620" cy="220" r="260" fill="#f97316" opacity="0.16" />
+
+  <!-- Geometric Arcs & Rays -->
+  <g stroke="#f97316" stroke-opacity="0.09" stroke-width="1.2" fill="none">
+    <circle cx="620" cy="240" r="220" />
+    <circle cx="620" cy="240" r="180" stroke-dasharray="6 8" />
+    <circle cx="620" cy="240" r="140" />
+    <circle cx="620" cy="240" r="100" stroke-dasharray="4 6" />
+    <line x1="400" y1="240" x2="840" y2="240" />
+    <line x1="620" y1="20" x2="620" y2="460" />
+    <line x1="464" y1="84" x2="776" y2="396" />
+    <line x1="464" y1="396" x2="776" y2="84" />
+  </g>
+
+  <!-- Right Motif: Layered Sequential Series Medallion -->
+  <g transform="translate(620, 240)" filter="url(#cat-shadow-series)">
+    <!-- Bronze Rosette -->
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#351403" stroke="url(#series-bronze)" stroke-width="2.5" />
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#351403" stroke="url(#series-bronze)" stroke-width="2.5"
+          transform="rotate(45)" opacity="0.9" />
+
+    <!-- Inner Disc -->
+    <circle cx="0" cy="0" r="85" fill="#1f0a01" stroke="url(#series-amber-accent)" stroke-width="2" />
+    <circle cx="0" cy="0" r="75" fill="#0d0400" stroke="url(#series-bronze)" stroke-width="1.5" />
+
+    <!-- Layered Audio Series Discs / Playlist Stack -->
+    <!-- Disc 3 (Back) -->
+    <ellipse cx="0" cy="-16" rx="42" ry="14" fill="#7c2d12" stroke="#ea580c" stroke-width="1.5" />
+    <!-- Disc 2 (Mid) -->
+    <ellipse cx="0" cy="2" rx="48" ry="16" fill="#9a3412" stroke="#f97316" stroke-width="1.5" />
+    <!-- Disc 1 (Front) -->
+    <ellipse cx="0" cy="20" rx="54" ry="18" fill="url(#series-bronze)" stroke="url(#series-amber-accent)" stroke-width="2" />
+
+    <!-- Center Play/Sequential Indicator Dot -->
+    <circle cx="0" cy="20" r="8" fill="#451a03" stroke="url(#series-amber-accent)" stroke-width="1.5" />
+    <circle cx="0" cy="20" r="3" fill="#fde047" />
+
+    <!-- Concentric Waves Rising from Stack -->
+    <path d="M -30 -34 A 40 40 0 0 1 30 -34" fill="none" stroke="url(#series-amber-accent)" stroke-width="2" stroke-linecap="round" />
+    <path d="M -44 -46 A 58 58 0 0 1 44 -46" fill="none" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" />
+  </g>
+
+</g>
+</svg>

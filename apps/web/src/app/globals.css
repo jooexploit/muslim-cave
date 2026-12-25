@@ -1,0 +1,348 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  scrollbar-color: #2e2e2e transparent;
+  scrollbar-width: thin;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-amiri: 'Amiri', 'Traditional Arabic', 'Scheherazade', 'Geeza Pro', serif;
+  --background-base: #121212;
+  --background-surface: #181818;
+  --background-elevated: #1f1f1f;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --brand-green: #1ed760;
+
+  /* Emil Kowalski Motion Easing Tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  scrollbar-color: #2e2e2e transparent;
+  scrollbar-width: thin;
+}
+
+body {
+  color-scheme: dark;
+  background-color: var(--background-base);
+  color: var(--text-primary);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  scrollbar-color: #2e2e2e transparent;
+  scrollbar-width: thin;
+}
+
+/* Mobile-native input standard: minimum 16px font size to prevent iOS zoom drift */
+input, textarea, select {
+  font-size: 16px;
+}
+
+/* Eliminate 300ms mobile tap delay */
+button, a, [role="button"], .tappable {
+  touch-action: manipulation;
+}
+
+/* Control text non-selectable (native app feel), keeping content selectable */
+button, [role="button"], .tab, .chip, .drag-handle {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Safe Area Inset Helpers */
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.miniplayer-bottom {
+  bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+[dir="rtl"], .font-arabic {
+  font-family: var(--font-amiri), var(--font-inter), serif;
+}
+
+/* =========================================================================
+   1. Active Audio Equalizer Animation (GPU-composited scaleY, transform-origin: bottom)
+   Strictly scaleY, transform-origin bottom, will-change: transform, no height layout shifts.
+   ========================================================================= */
+@keyframes mc-equalizer-bar-1 {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes mc-equalizer-bar-2 {
+  0%, 100% {
+    transform: scaleY(0.9);
+  }
+  50% {
+    transform: scaleY(0.2);
+  }
+}
+
+@keyframes mc-equalizer-bar-3 {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(0.85);
+  }
+}
+
+.mc-equalizer-bar {
+  transform-origin: bottom;
+  will-change: transform;
+}
+
+.mc-equalizer-bar-1 {
+  animation: mc-equalizer-bar-1 1s ease-in-out infinite;
+}
+
+.mc-equalizer-bar-2 {
+  animation: mc-equalizer-bar-2 0.75s ease-in-out infinite 0.15s;
+}
+
+.mc-equalizer-bar-3 {
+  animation: mc-equalizer-bar-3 0.9s ease-in-out infinite 0.3s;
+}
+
+/* Reduced Motion: Static bar heights without oscillating */
+@media (prefers-reduced-motion: reduce) {
+  .mc-equalizer-bar-1 {
+    animation: none !important;
+    transform: scaleY(0.5) !important;
+  }
+  .mc-equalizer-bar-2 {
+    animation: none !important;
+    transform: scaleY(0.85) !important;
+  }
+  .mc-equalizer-bar-3 {
+    animation: none !important;
+    transform: scaleY(0.4) !important;
+  }
+}
+
+/* =========================================================================
+   2. Favorite Heart Button Spring Pop Keyframes
+   ========================================================================= */
+@keyframes mc-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(0.82);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+  75% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.mc-heart-pop {
+  animation: mc-heart-pop 320ms var(--ease-out) forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-heart-pop {
+    animation: none !important;
+  }
+}
+
+/* =========================================================================
+   3. Emil Kowalski Tactile Button Press Micro-interaction (<200ms)
+   ========================================================================= */
+.mc-button-press,
+.btn-press {
+  transition: transform 160ms var(--ease-out);
+  will-change: transform;
+}
+
+.mc-button-press:active,
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-button-press,
+  .btn-press {
+    transition: none;
+  }
+  .mc-button-press:active,
+  .btn-press:active {
+    transform: none;
+  }
+}
+
+/* =========================================================================
+   4. Card Hover Lift (Strictly gated with hover: hover and pointer: fine)
+   ========================================================================= */
+@media (hover: hover) and (pointer: fine) {
+  .card-lift {
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    will-change: transform;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift {
+    transition: none !important;
+  }
+  .card-lift:hover {
+    transform: none !important;
+  }
+}
+
+/* =========================================================================
+   5. Dark Spotify-Themed Scrollbar & Swipe Rail Utilities
+   ========================================================================= */
+
+/* Universal Dark Thin Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c2c transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #2a2a2a;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #404040;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: #555555;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Explicit Main Scroll Canvas Styling (Deep immersion with #121212 track) */
+#main-scroll-canvas {
+  scrollbar-width: thin;
+  scrollbar-color: #2e2e2e transparent;
+}
+
+#main-scroll-canvas::-webkit-scrollbar {
+  width: 8px;
+}
+
+#main-scroll-canvas::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+#main-scroll-canvas::-webkit-scrollbar-thumb {
+  background-color: #282828;
+  border-radius: 9999px;
+  border: 2px solid #121212;
+}
+
+#main-scroll-canvas::-webkit-scrollbar-thumb:hover {
+  background-color: #3e3e3e;
+}
+
+#main-scroll-canvas::-webkit-scrollbar-thumb:active {
+  background-color: #555555;
+}
+
+/* Complete Scrollbar Concealment for Horizontal Swipe Rails & Chip Bars */
+.scrollbar-none,
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.scrollbar-none::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@layer utilities {
+  .pill-button {
+    border-radius: 9999px;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    will-change: transform;
+  }
+
+  .pill-button:active {
+    transform: scale(0.97);
+  }
+
+  .pill-button-large {
+    border-radius: 500px;
+    padding: 0.75rem 2.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    will-change: transform;
+  }
+
+  .pill-button-large:active {
+    transform: scale(0.97);
+  }
+
+  .circular-button {
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    will-change: transform;
+  }
+
+  .circular-button:active {
+    transform: scale(0.97);
+  }
+}

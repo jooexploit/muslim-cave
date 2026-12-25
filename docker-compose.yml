@@ -1,0 +1,328 @@
+services:
+  # ============================================================================
+  # Data Layer: PostgreSQL 16 (Relational Database)
+  # ============================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: mc_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
+      POSTGRES_DB: ${POSTGRES_DB:-muslim_cave}
+    # In production, port is kept non-public (internal only).
+    # For optional local host inspection, map only to localhost: 127.0.0.1:5432:5432
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-muslim_cave}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1024M
+    networks:
+      - internal-net
+
+  # ============================================================================
+  # Data Layer: Redis 7 (In-Memory Queue, BullMQ & State Management)
+  # ============================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: mc_redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --requirepass "${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env (see .env.example)}"
+      --appendonly yes
+      --maxmemory 512mb
+      --maxmemory-policy noeviction
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env (see .env.example)}", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    networks:
+      - internal-net
+
+  # ============================================================================
+  # Object Storage: MinIO (S3-Compatible High Performance Storage)
+  # ============================================================================
+  minio:
+    profiles: ["minio"]
+    image: minio/minio:RELEASE.2024-03-30T09-41-56Z
+    container_name: mc_minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env (see .env.example)}
+    ports:
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9000/minio/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+    networks:
+      - internal-net
+
+  # MinIO Bucket Auto-Provisioner (Ephemeral Task)
+  minio-init:
+    profiles: ["minio"]
+    image: minio/mc:latest
+    container_name: mc_minio_init
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env (see .env.example)}
+    entrypoint: >
+      /bin/sh -c "
+      /usr/bin/mc alias set local http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD};
+      /usr/bin/mc mb --ignore-existing local/muslim-cave-audio;
+      /usr/bin/mc mb --ignore-existing local/muslim-cave-models;
+      /usr/bin/mc mb --ignore-existing local/muslim-cave-images;
+      /usr/bin/mc anonymous set download local/muslim-cave-images || true;
+      echo 'MinIO buckets verified and initialized.';
+      exit 0;
+      "
+    networks:
+      - internal-net
+
+  # ============================================================================
+  # Database Migration Runner (Zero-Race Ephemeral Container)
+  # ============================================================================
+  migrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrator
+    container_name: mc_migrator
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}@postgres:5432/${POSTGRES_DB:-muslim_cave}?schema=public
+    networks:
+      - internal-net
+
+  # ============================================================================
+  # Application Layer: API (NestJS Modular Monolith)
+  # ============================================================================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api
+    container_name: mc_api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrator:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}@postgres:5432/${POSTGRES_DB:-muslim_cave}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env (see .env.example)}
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: muslim-cave-audio
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env (see .env.example)}
+      STORAGE_LOCAL_DIR: /storage/audio
+      ADMIN_API_KEY: ${ADMIN_API_KEY:?Set ADMIN_API_KEY in .env (see .env.example)}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (see .env.example)}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      ENABLE_MUSIC_FREE_WORKER: "false"
+      ENABLE_AUDIO_PROCESSING_WORKER: "false"
+    volumes:
+      - audio_storage:/storage/audio
+      - images_storage:/storage/images
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:4000/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1024M
+    networks:
+      - internal-net
+      - public-net
+
+  # ============================================================================
+  # Processing Layer: Worker (AI Vocal Separation & Audio Analysis)
+  # ============================================================================
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: worker
+    container_name: mc_worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrator:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}@postgres:5432/${POSTGRES_DB:-muslim_cave}?schema=public
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env (see .env.example)}
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: muslim-cave-audio
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env (see .env.example)}
+      STORAGE_LOCAL_DIR: /storage/audio
+      SEPARATION_PYTHON_PATH: /opt/ai-venv/bin/python
+      SEPARATION_MODEL_CACHE_DIR: /storage/models
+      ENABLE_MUSIC_FREE_WORKER: "true"
+      ENABLE_AUDIO_PROCESSING_WORKER: "true"
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost}
+      TELEGRAM_POLLING_ENABLED: "false"
+      WORKER_POLL_INTERVAL_MS: "3000"
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    volumes:
+      - audio_storage:/storage/audio
+      - model_cache:/storage/models
+      - images_storage:/storage/images
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 4096M
+    networks:
+      - internal-net
+
+  # ============================================================================
+  # Frontend Layer: Web (Next.js Standalone Client)
+  # ============================================================================
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: web
+    container_name: mc_web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_API_URL: /api
+      INTERNAL_API_URL: http://api:4000
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://127.0.0.1:3000', (r) => process.exit(r.statusCode === 200 ? 0 : 1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1024M
+    networks:
+      - internal-net
+      - public-net
+
+  # ============================================================================
+  # Ingress Layer: Nginx Reverse Proxy & Static Caching Gateway
+  # ============================================================================
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: mc_nginx
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx/conf.d:/etc/nginx/conf.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/nginx-health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+    networks:
+      - public-net
+
+networks:
+  internal-net:
+    name: mc_internal_net
+    driver: bridge
+  public-net:
+    name: mc_public_net
+    driver: bridge
+
+volumes:
+  postgres_data:
+    name: muslim_cave_postgres_data
+  redis_data:
+    name: mc_redis_data
+  minio_data:
+    name: mc_minio_data
+  audio_storage:
+    name: mc_audio_storage
+  model_cache:
+    name: mc_model_cache
+  images_storage:
+    name: mc_images_storage

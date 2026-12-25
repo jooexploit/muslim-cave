@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="cat-ruqyah-bg" cx="70%" cy="30%" r="90%">
+      <stop offset="0%" stop-color="#3b0764" />
+      <stop offset="35%" stop-color="#2e1065" />
+      <stop offset="70%" stop-color="#180533" />
+      <stop offset="100%" stop-color="#090114" />
+    </radialGradient>
+
+    <!-- Amethyst / Violet Highlight Gradient -->
+    <linearGradient id="ruqyah-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8b4fe" />
+      <stop offset="40%" stop-color="#a855f7" />
+      <stop offset="75%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#581c87" />
+    </linearGradient>
+
+    <!-- Celestial Silver Accent -->
+    <linearGradient id="ruqyah-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdf4ff" />
+      <stop offset="50%" stop-color="#e9d5ff" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+
+    <!-- Card Shadow -->
+    <filter id="cat-shadow-ruqyah" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+
+    <filter id="ruqyah-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="500" rx="24" fill="url(#cat-ruqyah-bg)" />
+
+  <!-- Outer Amethyst Ambient Glow -->
+  <circle cx="620" cy="220" r="260" fill="#a855f7" opacity="0.18" />
+
+  <!-- Geometric Protective Rings -->
+  <g stroke="#a855f7" stroke-opacity="0.09" stroke-width="1.2" fill="none">
+    <circle cx="620" cy="240" r="220" />
+    <circle cx="620" cy="240" r="180" stroke-dasharray="6 8" />
+    <circle cx="620" cy="240" r="140" />
+    <circle cx="620" cy="240" r="100" stroke-dasharray="4 6" />
+    <line x1="400" y1="240" x2="840" y2="240" />
+    <line x1="620" y1="20" x2="620" y2="460" />
+    <line x1="464" y1="84" x2="776" y2="396" />
+    <line x1="464" y1="396" x2="776" y2="84" />
+  </g>
+
+  <!-- Right Motif: Sacred Shield of Spiritual Protection Medallion -->
+  <g transform="translate(620, 240)" filter="url(#cat-shadow-ruqyah)">
+    <!-- Rosette Frame -->
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#3b0764" stroke="url(#ruqyah-silver)" stroke-width="2.5" />
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#3b0764" stroke="url(#ruqyah-silver)" stroke-width="2.5"
+          transform="rotate(45)" opacity="0.9" />
+
+    <!-- Inner Disc -->
+    <circle cx="0" cy="0" r="85" fill="#1e053a" stroke="url(#ruqyah-violet)" stroke-width="2" />
+    <circle cx="0" cy="0" r="75" fill="#0d0119" stroke="url(#ruqyah-silver)" stroke-width="1.5" />
+
+    <!-- Sacred Spiritual Shield Silhouette -->
+    <path d="M 0 -36 C 26 -36 38 -20 38 6 C 38 32 16 46 0 52 C -16 46 -38 32 -38 6 C -38 -20 -26 -36 0 -36 Z"
+          fill="url(#ruqyah-violet)" stroke="url(#ruqyah-silver)" stroke-width="2" />
+
+    <!-- Inner Protective Star -->
+    <polygon points="0,-18 5,-5 18,-5 8,4 12,17 0,9 -12,17 -8,4 -18,-5 -5,-5"
+             fill="#fdf4ff" />
+
+    <!-- Radiating Protective Energy Rays -->
+    <path d="M -48 -24 A 55 55 0 0 1 48 -24" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" />
+    <path d="M -58 -36 A 70 70 0 0 1 58 -36" fill="none" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" />
+  </g>
+
+</g>
+</svg>

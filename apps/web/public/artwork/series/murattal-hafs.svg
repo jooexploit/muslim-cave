@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="series-bg-grad" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#0f261c" />
+      <stop offset="35%" stop-color="#091711" />
+      <stop offset="70%" stop-color="#050c09" />
+      <stop offset="100%" stop-color="#020504" />
+    </radialGradient>
+
+    <!-- Master Gold Gradient -->
+    <linearGradient id="series-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="25%" stop-color="#f59e0b" />
+      <stop offset="50%" stop-color="#d97706" />
+      <stop offset="75%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <!-- Emerald Beam Gradient -->
+    <linearGradient id="series-emerald" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0" />
+      <stop offset="50%" stop-color="#1ed760" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Acoustic Wave Gradient -->
+    <linearGradient id="wave-grad-169" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#10b981" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Center Atmosphere Glow -->
+    <radialGradient id="center-glow" cx="50%" cy="40%" r="45%">
+      <stop offset="0%" stop-color="#1ed760" stop-opacity="0.18" />
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Text Shadow Filter -->
+    <filter id="series-text-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.85" />
+    </filter>
+
+    <filter id="series-gold-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1600" height="900" fill="url(#series-bg-grad)" />
+
+  <!-- Center Atmospheric Glow -->
+  <circle cx="800" cy="380" r="550" fill="url(#center-glow)" />
+
+  <!-- Sacred Geometry Background Grid (Subtle Geometric Islamic Pattern) -->
+  <g stroke="#10b981" stroke-opacity="0.06" stroke-width="1.2" fill="none">
+    <!-- Concentric Celestial Circles -->
+    <circle cx="800" cy="380" r="320" />
+    <circle cx="800" cy="380" r="280" stroke-dasharray="6 8" />
+    <circle cx="800" cy="380" r="240" />
+    <circle cx="800" cy="380" r="200" stroke-dasharray="4 6" />
+    <!-- 8 Major Axis Rays -->
+    <line x1="800" y1="60" x2="800" y2="700" />
+    <line x1="480" y1="380" x2="1120" y2="380" />
+    <line x1="573" y1="153" x2="1027" y2="607" />
+    <line x1="573" y1="607" x2="1027" y2="153" />
+  </g>
+
+  <!-- Outer Filigree Border & Ornamental Corners -->
+  <rect x="40" y="40" width="1520" height="820" rx="16" fill="none" stroke="url(#series-gold)" stroke-width="1.5" stroke-opacity="0.4" />
+  <rect x="52" y="52" width="1496" height="796" rx="12" fill="none" stroke="#1ed760" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="6 6" />
+
+  <!-- Corner Geometric Rosettes -->
+  <g fill="#0b2318" stroke="url(#series-gold)" stroke-width="1.5">
+    <!-- Top-Left -->
+    <rect x="40" y="40" width="24" height="24" transform="rotate(45 52 52)" />
+    <!-- Top-Right -->
+    <rect x="1536" y="40" width="24" height="24" transform="rotate(45 1548 52)" />
+    <!-- Bottom-Left -->
+    <rect x="40" y="836" width="24" height="24" transform="rotate(45 52 848)" />
+    <!-- Bottom-Right -->
+    <rect x="1536" y="836" width="24" height="24" transform="rotate(45 1548 848)" />
+  </g>
+
+  <!-- Top Header Ribbon: Egyptian Radio Archive 1961 -->
+  <g transform="translate(800, 115)">
+    <rect x="-240" y="-20" width="480" height="40" rx="20"
+          fill="#061c13" stroke="url(#series-gold)" stroke-width="1.5" />
+    <circle cx="-205" cy="0" r="5" fill="#1ed760" />
+    <text x="0" y="6" text-anchor="middle"
+          font-family="'Inter', -apple-system, sans-serif"
+          font-size="13" font-weight="800" fill="#fef08a" letter-spacing="3">
+      EGYPTIAN RADIO ARCHIVE • CAIRO 1961
+    </text>
+    <circle cx="205" cy="0" r="5" fill="#1ed760" />
+  </g>
+
+  <!-- Dual Arabic Header: إذاعة القرآن الكريم - القاهرة -->
+  <text x="800" y="195" text-anchor="middle"
+        font-family="'Amiri', 'Traditional Arabic', serif"
+        font-size="24" font-weight="bold" fill="url(#series-gold)" letter-spacing="1">
+    تَسْجِيلَاتُ إِذَاعَةِ القُرْآنِ الكَرِيمِ • القَاهِرَةِ ١٩٦١م
+  </text>
+
+  <!-- Main Arabic Title: المصحف المرتل كاملاً -->
+  <text x="800" y="295" text-anchor="middle"
+        font-family="'Amiri', 'Traditional Arabic', serif"
+        font-size="64" font-weight="bold" fill="#ffffff" filter="url(#series-gold-glow)">
+    المُصْحَفُ المُرَتَّلُ كَامِلاً
+  </text>
+
+  <!-- English Main Title -->
+  <text x="800" y="360" text-anchor="middle"
+        font-family="'Inter', -apple-system, sans-serif"
+        font-size="28" font-weight="900" fill="url(#series-gold)" letter-spacing="4">
+    THE COMPLETE MURATTAL RECITATION
+  </text>
+
+  <!-- Rewayah & Reciter Subtitle -->
+  <g transform="translate(800, 415)">
+    <!-- Pill Container -->
+    <rect x="-350" y="-24" width="700" height="48" rx="24"
+          fill="#082218" stroke="#1ed760" stroke-width="1.2" stroke-opacity="0.6" />
+    <text x="0" y="6" text-anchor="middle"
+          font-family="'Amiri', 'Traditional Arabic', serif"
+          font-size="22" font-weight="bold" fill="#a7f3d0">
+      رِوَايَةُ حَفْصٍ عَنْ عَاصِمٍ • بِصَوْتِ الشَّيْخِ مَحْمُود خَلِيل الحُصَرِي
+    </text>
+  </g>
+
+  <!-- Historic Milestone Seal -->
+  <text x="800" y="495" text-anchor="middle"
+        font-family="'Inter', -apple-system, sans-serif"
+        font-size="13" font-weight="700" fill="#fde047" letter-spacing="2">
+    FIRST RECORDED AUDIO MUSHAF IN ISLAMIC HISTORY • 114 SURAHS COMPLETE
+  </text>
+
+  <!-- Acoustic Soundwaves across Lower Widescreen Canvas -->
+  <g transform="translate(800, 640)">
+    <!-- Acoustic Wave Symmetry (Mirrored Soundbars) -->
+    <path d="
+      M -600 0 
+      L -580 -8 L -560 -18 L -540 -32 L -520 -15 L -500 -45 L -480 -25 L -460 -60 L -440 -35 L -420 -75 L -400 -40
+      L -380 -90 L -360 -50 L -340 -110 L -320 -60 L -300 -130 L -280 -70 L -260 -150 L -240 -85 L -220 -165 L -200 -95
+      L -180 -180 L -160 -105 L -140 -195 L -120 -115 L -100 -210 L -80 -125 L -60 -220 L -40 -135 L -20 -230 L 0 -140
+      L 20 -230 L 40 -135 L 60 -220 L 80 -125 L 100 -210 L 120 -115 L 140 -195 L 160 -105 L 180 -180 L 200 -95
+      L 220 -165 L 240 -85 L 260 -150 L 280 -70 L 300 -130 L 320 -60 L 340 -110 L 360 -50 L 380 -90 L 400 -40
+      L 420 -75 L 440 -35 L 460 -60 L 480 -25 L 500 -45 L 520 -15 L 540 -32 L 560 -18 L 580 -8 L 600 0
+    " fill="none" stroke="url(#series-emerald)" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Mirror Waveform Bottom Reflection -->
+    <path d="
+      M -600 0 
+      L -580 4 L -560 9 L -540 16 L -520 7 L -500 22 L -480 12 L -460 30 L -440 17 L -420 37 L -400 20
+      L -380 45 L -360 25 L -340 55 L -320 30 L -300 65 L -280 35 L -260 75 L -240 42 L -220 82 L -200 47
+      L -180 90 L -160 52 L -140 97 L -120 57 L -100 105 L -80 62 L -60 110 L -40 67 L -20 115 L 0 70
+      L 20 115 L 40 67 L 60 110 L 80 62 L 100 105 L 120 57 L 140 97 L 160 52 L 180 90 L 200 47
+      L 220 82 L 240 42 L 260 75 L 280 35 L 300 65 L 320 30 L 340 55 L 360 25 L 380 45 L 400 20
+      L 420 37 L 440 17 L 460 30 L 480 12 L 500 22 L 520 7 L 540 16 L 560 9 L 580 4 L 600 0
+    " fill="none" stroke="#1ed760" stroke-opacity="0.25" stroke-width="1.5" />
+
+    <!-- Horizontal Acoustic Baseline -->
+    <line x1="-650" y1="0" x2="650" y2="0" stroke="url(#series-emerald)" stroke-width="2" />
+  </g>
+
+  <!-- Bottom Metadata Strip -->
+  <g transform="translate(800, 795)">
+    <!-- Metadata Badges -->
+    <text x="-400" y="0" text-anchor="middle"
+          font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#a7f3d0" letter-spacing="1.5">
+      ORIGINAL ANALOG MASTER TAPES
+    </text>
+    <circle cx="-250" cy="-4" r="3" fill="#1ed760" />
+    <text x="0" y="0" text-anchor="middle"
+          font-family="'Inter', sans-serif" font-size="12" font-weight="800" fill="#fef08a" letter-spacing="2">
+      HIGH FIDELITY STUDIO RESTORATION
+    </text>
+    <circle cx="250" cy="-4" r="3" fill="#1ed760" />
+    <text x="400" y="0" text-anchor="middle"
+          font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#a7f3d0" letter-spacing="1.5">
+      DISTRACTION-FREE AUDIO SANCTUARY
+    </text>
+  </g>
+</svg>

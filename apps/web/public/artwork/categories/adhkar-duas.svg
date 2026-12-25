@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="cat-adhkar-bg" cx="70%" cy="30%" r="90%">
+      <stop offset="0%" stop-color="#581c87" />
+      <stop offset="25%" stop-color="#4c0519" />
+      <stop offset="60%" stop-color="#2a040e" />
+      <stop offset="100%" stop-color="#0e0104" />
+    </radialGradient>
+
+    <!-- Crimson / Ruby Highlight Gradient -->
+    <linearGradient id="adhkar-crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fca5a5" />
+      <stop offset="35%" stop-color="#ef4444" />
+      <stop offset="70%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </linearGradient>
+
+    <!-- Warm Copper / Gold Accent -->
+    <linearGradient id="adhkar-copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffedd5" />
+      <stop offset="50%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+
+    <!-- Card Shadow -->
+    <filter id="cat-shadow-adhkar" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+
+    <filter id="adhkar-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="500" rx="24" fill="url(#cat-adhkar-bg)" />
+
+  <!-- Outer Crimson Ambient Glow -->
+  <circle cx="620" cy="220" r="260" fill="#ef4444" opacity="0.16" />
+
+  <!-- Celestial Rings & Geometry -->
+  <g stroke="#f87171" stroke-opacity="0.09" stroke-width="1.2" fill="none">
+    <circle cx="620" cy="240" r="220" />
+    <circle cx="620" cy="240" r="180" stroke-dasharray="6 8" />
+    <circle cx="620" cy="240" r="140" />
+    <circle cx="620" cy="240" r="100" stroke-dasharray="4 6" />
+    <line x1="400" y1="240" x2="840" y2="240" />
+    <line x1="620" y1="20" x2="620" y2="460" />
+    <line x1="464" y1="84" x2="776" y2="396" />
+    <line x1="464" y1="396" x2="776" y2="84" />
+  </g>
+
+  <!-- Right Motif: Crescent Moon & Tasbih Beads Remembrance Medallion -->
+  <g transform="translate(620, 240)" filter="url(#cat-shadow-adhkar)">
+    <!-- Rosette Frame -->
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#4c0519" stroke="url(#adhkar-copper)" stroke-width="2.5" />
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#4c0519" stroke="url(#adhkar-copper)" stroke-width="2.5"
+          transform="rotate(45)" opacity="0.9" />
+
+    <!-- Inner Disc -->
+    <circle cx="0" cy="0" r="85" fill="#2a040e" stroke="url(#adhkar-crimson)" stroke-width="2" />
+    <circle cx="0" cy="0" r="75" fill="#140105" stroke="url(#adhkar-copper)" stroke-width="1.5" />
+
+    <!-- Crescent Moon of Dawn/Dusk Adhkar -->
+    <path d="M 12 -38 A 38 38 0 0 0 -24 24 A 38 38 0 0 0 28 36 A 34 34 0 0 1 12 -38 Z"
+          fill="url(#adhkar-copper)" />
+
+    <!-- Devotional Star -->
+    <polygon points="18,-14 21,-7 28,-7 22,-2 25,5 18,1 12,5 14,-2 9,-7 16,-7"
+             fill="#fef08a" />
+
+    <!-- Tasbih Beads Circlet Arc -->
+    <circle cx="-38" cy="-16" r="4" fill="#fca5a5" />
+    <circle cx="-44" cy="-4" r="4" fill="#f87171" />
+    <circle cx="-46" cy="10" r="4" fill="#ef4444" />
+    <circle cx="-42" cy="24" r="4" fill="#dc2626" />
+    <circle cx="-32" cy="36" r="4" fill="#b91c1c" />
+    <circle cx="-18" cy="44" r="4.5" fill="url(#adhkar-copper)" />
+  </g>
+
+</g>
+</svg>

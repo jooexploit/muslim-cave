@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <!-- Deep Obsidian Radial Background -->
+    <radialGradient id="radio-cairo-bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#072217" />
+      <stop offset="55%" stop-color="#0b1712" />
+      <stop offset="100%" stop-color="#050807" />
+    </radialGradient>
+
+    <!-- Emerald / Green Glow Gradient -->
+    <linearGradient id="emerald-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Warm Gold Gradient for Calligraphic Ring -->
+    <linearGradient id="cairo-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="35%" stop-color="#f59e0b" />
+      <stop offset="70%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+
+    <!-- Ambient Glow Filter -->
+    <filter id="broadcast-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="400" height="400" rx="32" fill="url(#radio-cairo-bg)" />
+  <rect width="398" height="398" x="1" y="1" rx="31" fill="none" stroke="#10b981" stroke-opacity="0.25" stroke-width="1.5" />
+
+  <!-- Outer Concentric Broadcast Waves -->
+  <g fill="none" stroke="#10b981" opacity="0.18" stroke-width="1.5">
+    <circle cx="200" cy="180" r="140" stroke-dasharray="4 8" />
+    <circle cx="200" cy="180" r="115" />
+    <circle cx="200" cy="180" r="90" stroke-dasharray="3 6" />
+  </g>
+
+  <!-- Ambient Central Halo -->
+  <circle cx="200" cy="180" r="75" fill="#10b981" opacity="0.12" filter="url(#broadcast-glow)" />
+
+  <!-- Islamic 8-Pointed Star Rosette Geometric Frame -->
+  <g fill="none" stroke="url(#cairo-gold)" stroke-width="2" filter="url(#soft-shadow)">
+    <!-- Square 1 -->
+    <rect x="135" y="115" width="130" height="130" rx="6" />
+    <!-- Square 2 (Rotated 45deg) -->
+    <rect x="135" y="115" width="130" height="130" rx="6" transform="rotate(45 200 180)" />
+  </g>
+
+  <!-- Inner Sacred Geometry Star Fill -->
+  <g fill="#062e20" fill-opacity="0.75" stroke="#34d399" stroke-width="1" stroke-opacity="0.4">
+    <polygon points="200,120 216,160 256,164 224,190 234,230 200,208 166,230 176,190 144,164 184,160" />
+  </g>
+
+  <!-- Radio Broadcast Antenna / Minaret Tower Symbol -->
+  <g filter="url(#soft-shadow)">
+    <!-- Central Tower Stem -->
+    <line x1="200" y1="135" x2="200" y2="215" stroke="url(#cairo-gold)" stroke-width="3" stroke-linecap="round" />
+    <!-- Tower Beacon -->
+    <circle cx="200" cy="132" r="5" fill="#34d399" />
+    <circle cx="200" cy="132" r="8" fill="none" stroke="#34d399" stroke-width="1.5" opacity="0.7" />
+
+    <!-- Broadcast Soundwaves Left -->
+    <path d="M 186 160 A 24 24 0 0 0 186 200" fill="none" stroke="url(#cairo-gold)" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 174 150 A 40 40 0 0 0 174 210" fill="none" stroke="url(#cairo-gold)" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+    <path d="M 162 140 A 56 56 0 0 0 162 220" fill="none" stroke="url(#cairo-gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
+
+    <!-- Broadcast Soundwaves Right -->
+    <path d="M 214 160 A 24 24 0 0 1 214 200" fill="none" stroke="url(#cairo-gold)" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 226 150 A 40 40 0 0 1 226 210" fill="none" stroke="url(#cairo-gold)" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+    <path d="M 238 140 A 56 56 0 0 1 238 220" fill="none" stroke="url(#cairo-gold)" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
+  </g>
+
+  <!-- Equalizer Visualizer Bars at Base -->
+  <g fill="#10b981" opacity="0.85">
+    <rect x="176" y="222" width="3" height="10" rx="1.5" />
+    <rect x="184" y="217" width="3" height="15" rx="1.5" />
+    <rect x="192" y="213" width="3" height="19" rx="1.5" />
+    <rect x="200" y="210" width="3" height="22" rx="1.5" />
+    <rect x="205" y="213" width="3" height="19" rx="1.5" />
+    <rect x="213" y="217" width="3" height="15" rx="1.5" />
+    <rect x="221" y="222" width="3" height="10" rx="1.5" />
+  </g>
+
+  <!-- Lower Text Banner: Arabic Broadcaster Identity -->
+  <g text-anchor="middle" id="arabic-brand-text">
+    <!-- Arabic Main Line -->
+    <text x="200" y="295" font-family="'Traditional Arabic', 'Amiri', 'Noto Naskh Arabic', serif" font-size="22" font-weight="bold" fill="#ffffff" letter-spacing="0.5">
+      إذاعة القرآن الكريم
+    </text>
+    <!-- Arabic Subtitle: From Cairo -->
+    <text x="200" y="325" font-family="'Traditional Arabic', 'Amiri', 'Noto Naskh Arabic', serif" font-size="16" font-weight="bold" fill="#34d399">
+      من القاهرة • ٩٨,٢ FM
+    </text>
+    <!-- English Station Sub-line -->
+    <text x="200" y="358" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#a3a3a3" letter-spacing="2">
+      HOLY QURAN RADIO CAIRO
+    </text>
+  </g>
+</svg>

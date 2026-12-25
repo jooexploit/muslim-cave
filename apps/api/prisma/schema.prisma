@@ -1,0 +1,813 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ------------------------------------------
+// Enums
+// ------------------------------------------
+
+enum CreatorRole {
+  RECITER
+  SPEAKER
+  SCHOLAR
+  PODCAST_HOST
+  AUTHOR
+}
+
+enum ContentStatus {
+  DRAFT
+  READY_FOR_REVIEW
+  APPROVED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AudioSourceType {
+  DIRECT_UPLOAD
+  EXTERNAL_URL
+}
+
+enum RightsStatus {
+  UNVERIFIED
+  VERIFIED_PERMITTED
+  FLAGGED
+  TAKEN_DOWN
+}
+
+enum TechnicalSourceStatus {
+  UNCHECKED
+  HEALTHY
+  DEGRADED
+  UNAVAILABLE
+}
+
+enum SeriesType {
+  PODCAST
+  LECTURE_SERIES
+  QURANIC_SERIES
+}
+
+enum CategoryContentKind {
+  AUDIO_ITEMS
+  RADIO_STATIONS
+}
+
+enum CategoryLayoutType {
+  QURAN_RECITATION
+  SCHOLARLY_LECTURE
+  PODCAST_EPISODE
+  GENERIC_AUDIO
+  RADIO_STATIONS
+}
+
+enum RadioStationType {
+  QURAN
+  ISLAMIC_PROGRAMMING
+  ISLAMIC_TALK
+}
+
+enum RadioStreamProtocol {
+  MP3
+  AAC
+  HLS
+  UNKNOWN
+}
+
+enum StreamingPermissionStatus {
+  PENDING
+  APPROVED
+  DENIED
+  EXPIRED
+}
+
+enum MusicFreeJobStatus {
+  QUEUED
+  VALIDATING
+  PROCESSING
+  VALIDATING_OUTPUT
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum MusicFreeSourceType {
+  CATALOG_ITEM
+  DIRECT_UPLOAD
+  EXTERNAL_URL
+}
+
+enum MusicFreePermissionScope {
+  SHARED_PUBLIC
+  SESSION_PRIVATE
+}
+
+// ------------------------------------------
+// Baseline Models (Milestones 1 & 2 Preserved)
+// ------------------------------------------
+
+model SystemStatus {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("system_status")
+}
+
+model Category {
+  id            String              @id @default(cuid())
+  slug          String              @unique
+  name          String
+  nameAr        String?
+  description   String?
+  descriptionAr String?
+  icon          String?
+  coverImageUrl String?             @map("cover_image_url")
+  displayOrder  Int                 @default(0)
+  isVisible     Boolean             @default(true)
+  isActive      Boolean             @default(true)
+  isArchived    Boolean             @default(false) @map("is_archived")
+  contentKind   CategoryContentKind @default(AUDIO_ITEMS) @map("content_kind")
+  layoutType    CategoryLayoutType  @default(GENERIC_AUDIO)
+
+  // Dynamic self-referential hierarchy
+  parentId String?
+  parent   Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryHierarchy")
+
+  // Catalog items
+  audioItems    AudioItem[]
+  radioStations RadioStation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([displayOrder])
+  @@index([isVisible])
+  @@index([isActive])
+  @@index([isArchived])
+  @@index([contentKind])
+  @@index([parentId])
+  @@map("categories")
+}
+
+model BrowseSection {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  title         String
+  titleAr       String?  @map("title_ar")
+  description   String?
+  descriptionAr String?  @map("description_ar")
+  coverImageUrl String?  @map("cover_image_url")
+  displayOrder  Int      @default(0) @map("display_order")
+  isVisible     Boolean  @default(true) @map("is_visible")
+  type          String   @default("CATEGORY_GRID")
+  targetId      String?  @map("target_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([displayOrder])
+  @@index([isVisible])
+  @@map("browse_sections")
+}
+
+// ------------------------------------------
+// Milestone 3: Audio Content Domain Models
+// ------------------------------------------
+
+model Creator {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  name          String
+  nameAr        String?       @map("name_ar")
+  bio           String?
+  bioAr         String?       @map("bio_ar")
+  avatarUrl     String?       @map("avatar_url")
+  roles         CreatorRole[] @default([SPEAKER])
+  searchAliases String[]      @default([]) @map("search_aliases")
+  displayOrder  Int           @default(0) @map("display_order")
+  isFeatured    Boolean       @default(false) @map("is_featured")
+
+  items         AudioItem[]
+  series        AudioSeries[]
+  quranMappings QuranReciterMapping[]
+  quranMushafs  QuranMushaf[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([roles], type: Gin)
+  @@index([isFeatured])
+  @@index([displayOrder])
+  @@map("creators")
+}
+
+model AudioSeries {
+  id            String     @id @default(cuid())
+  slug          String     @unique
+  title         String
+  titleAr       String?    @map("title_ar")
+  description   String?
+  descriptionAr String?    @map("description_ar")
+  coverImageUrl String?    @map("cover_image_url")
+  type          SeriesType @default(LECTURE_SERIES)
+
+  creatorId String?  @map("creator_id")
+  creator   Creator? @relation(fields: [creatorId], references: [id], onDelete: SetNull)
+
+  items       AudioItem[]
+  quranMushaf QuranMushaf?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([type])
+  @@index([creatorId])
+  @@index([createdAt])
+  @@map("audio_series")
+}
+
+model AudioSource {
+  id              String          @id @default(cuid())
+  sourceType      AudioSourceType @default(EXTERNAL_URL) @map("source_type")
+  storageProvider String?         @map("storage_provider")
+  storageKey      String?         @map("storage_key")
+  externalUrl     String?         @map("external_url")
+  downloadUrl     String?         @map("download_url")
+
+  format          String   @default("audio/mpeg")
+  durationSeconds Int?     @map("duration_seconds")
+  bitrateKbps     Int?     @map("bitrate_kbps")
+  fileSizeBytes   BigInt?  @map("file_size_bytes")
+  acceptsRanges   Boolean? @map("accepts_ranges")
+
+  // Licensing & Provenance
+  providerName         String  @map("provider_name")
+  attributionText      String? @map("attribution_text")
+  licenseType          String? @map("license_type")
+  licenseProofUrl      String? @map("license_proof_url")
+  isStreamingPermitted Boolean @default(false) @map("is_streaming_permitted")
+  isDownloadPermitted  Boolean @default(false) @map("is_download_permitted")
+
+  // Decoupled Statuses
+  rightsStatus     RightsStatus @default(UNVERIFIED) @map("rights_status")
+  rightsVerifiedAt DateTime?    @map("rights_verified_at")
+  rightsVerifiedBy String?      @map("rights_verified_by")
+  takedownReason   String?      @map("takedown_reason")
+
+  technicalStatus      TechnicalSourceStatus @default(UNCHECKED) @map("technical_status")
+  lastTechnicalCheckAt DateTime?             @map("last_technical_check_at")
+  technicalNotes       String?               @map("technical_notes")
+
+  audioItem AudioItem?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([rightsStatus, technicalStatus, isStreamingPermitted])
+  @@map("audio_sources")
+}
+
+model AudioItem {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  title         String
+  titleAr       String?       @map("title_ar")
+  description   String?
+  descriptionAr String?       @map("description_ar")
+  coverImageUrl String?       @map("cover_image_url")
+  status        ContentStatus @default(DRAFT)
+
+  // Primary Relations
+  categoryId    String       @map("category_id")
+  category      Category     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  creatorId     String?      @map("creator_id")
+  creator       Creator?     @relation(fields: [creatorId], references: [id], onDelete: SetNull)
+  audioSourceId String?      @unique @map("audio_source_id")
+  audioSource   AudioSource? @relation(fields: [audioSourceId], references: [id], onDelete: SetNull)
+
+  // Reusable Series Relation (Nullable)
+  seriesId      String?      @map("series_id")
+  series        AudioSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+  episodeNumber Int?         @map("episode_number")
+  seasonNumber  Int          @default(1) @map("season_number")
+
+  // Quran Catalog Relations & Provenance
+  mushafId   String?      @map("mushaf_id")
+  mushaf     QuranMushaf? @relation(fields: [mushafId], references: [id], onDelete: SetNull)
+  externalId String?      @unique @map("external_id")
+
+  // Type-Specific Quran Recitation Metadata (Audio-Only)
+  surahNumber     Int?    @map("surah_number")
+  rewayah         String?
+  recitationStyle String? @map("recitation_style")
+
+  musicFreeJobs   MusicFreeJob[]
+
+  publishedAt DateTime? @map("published_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@unique([seriesId, seasonNumber, episodeNumber])
+  @@index([categoryId])
+  @@index([createdAt])
+  @@index([status, categoryId])
+  @@index([creatorId, status])
+  @@index([seriesId, seasonNumber, episodeNumber])
+  @@index([surahNumber])
+  @@index([mushafId])
+  @@map("audio_items")
+}
+
+// ------------------------------------------
+// Islamic Live Radio Domain Models
+// ------------------------------------------
+
+model RadioStation {
+  id                          String                    @id @default(cuid())
+  slug                        String                    @unique
+  name                        String
+  nameAr                      String?                   @map("name_ar")
+  description                 String?
+  descriptionAr               String?                   @map("description_ar")
+  countryCode                 String                    @default("EG") @map("country_code")
+  countryName                 String?                   @map("country_name")
+  countryNameAr               String?                   @map("country_name_ar")
+  city                        String?
+  cityAr                      String?                   @map("city_ar")
+  broadcasterName             String                    @map("broadcaster_name")
+  stationType                 RadioStationType          @default(QURAN) @map("station_type")
+  streamUrl                   String                    @map("stream_url")
+  fallbackStreamUrls          String[]                  @default([]) @map("fallback_stream_urls")
+  streamProtocol              RadioStreamProtocol       @default(HLS) @map("stream_protocol")
+  mimeType                    String?                   @map("mime_type")
+  officialPageUrl             String?                   @map("official_page_url")
+  sourceProvider              String                    @default("OFFICIAL_BROADCASTER") @map("source_provider")
+  sourceReferenceUrl          String?                   @map("source_reference_url")
+  streamingPermissionStatus   StreamingPermissionStatus @default(PENDING) @map("streaming_permission_status")
+  streamingPermissionEvidence String?                   @map("streaming_permission_evidence")
+  downloadPermitted           Boolean                   @default(false) @map("download_permitted")
+  publicAttribution           String?                   @map("public_attribution")
+  publicAttributionAr         String?                   @map("public_attribution_ar")
+  rightsReviewedAt            DateTime?                 @map("rights_reviewed_at")
+  rightsReviewedBy            String?                   @map("rights_reviewed_by")
+
+  categoryId                  String                    @map("category_id")
+  category                    Category                  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  coverImageUrl               String?                   @map("cover_image_url")
+  displayOrder                Int                       @default(0) @map("display_order")
+  isFeatured                  Boolean                   @default(false) @map("is_featured")
+
+  status                      ContentStatus             @default(DRAFT)
+  isActive                    Boolean                   @default(true) @map("is_active")
+  isVisible                   Boolean                   @default(true) @map("is_visible")
+
+  technicalStatus             TechnicalSourceStatus     @default(UNCHECKED) @map("technical_status")
+  lastCheckedAt               DateTime?                 @map("last_checked_at")
+  lastErrorCode               String?                   @map("last_error_code")
+
+  createdAt                   DateTime                  @default(now()) @map("created_at")
+  updatedAt                   DateTime                  @updatedAt @map("updated_at")
+
+  @@index([categoryId])
+  @@index([status, isActive, isVisible])
+  @@index([status, isActive, isVisible, streamingPermissionStatus])
+  @@index([isFeatured])
+  @@index([displayOrder])
+  @@index([countryCode])
+  @@map("radio_stations")
+}
+
+// ------------------------------------------
+// Milestone 7: Unified Quran Audio Catalog Domain
+// ------------------------------------------
+
+model QuranProvider {
+  id                   String    @id @default(cuid())
+  key                  String    @unique
+  name                 String
+  officialUrl          String    @map("official_url")
+  permissionUrl        String?   @map("permission_url")
+  permissionReviewDate DateTime? @map("permission_review_date")
+  licenseStatement     String?   @map("license_statement")
+  isEnabled            Boolean   @default(true) @map("is_enabled")
+  syncStatus           String    @default("IDLE") @map("sync_status") // IDLE, SYNCING, SUCCESS, FAILED
+  lastSyncAt           DateTime? @map("last_sync_at")
+  lastSyncDetails      Json?     @map("last_sync_details")
+  totalReciters        Int       @default(0) @map("total_reciters")
+  totalMushafs         Int       @default(0) @map("total_mushafs")
+  totalSurahs          Int       @default(0) @map("total_surahs")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  mushafs         QuranMushaf[]
+  reciterMappings QuranReciterMapping[]
+
+  @@map("quran_providers")
+}
+
+model QuranReciterMapping {
+  id                String        @id @default(cuid())
+  providerKey       String        @map("provider_key")
+  provider          QuranProvider @relation(fields: [providerKey], references: [key], onDelete: Cascade)
+  externalReciterId String        @map("external_reciter_id")
+  creatorId         String        @map("creator_id")
+  creator           Creator       @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  providerData      Json?         @map("provider_data")
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+
+  @@unique([providerKey, externalReciterId])
+  @@index([creatorId])
+  @@map("quran_reciter_mappings")
+}
+
+model QuranMushaf {
+  id               String        @id @default(cuid())
+  providerKey      String        @map("provider_key")
+  provider         QuranProvider @relation(fields: [providerKey], references: [key], onDelete: Cascade)
+  externalMushafId String        @map("external_mushaf_id")
+  creatorId        String        @map("creator_id")
+  creator          Creator       @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  seriesId         String?       @unique @map("series_id")
+  series           AudioSeries?  @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+
+  name                String
+  nameAr              String? @map("name_ar")
+  rewayah             String?
+  rewayahId           Int?    @map("rewayah_id")
+  recitationStyle     String? @map("recitation_style")
+  serverUrl           String  @map("server_url")
+  surahTotal          Int     @map("surah_total")
+  surahList           String  @map("surah_list")
+  availableSurahCount Int     @default(0) @map("available_surah_count")
+  isComplete          Boolean @default(false) @map("is_complete")
+  isEnabled           Boolean @default(true) @map("is_enabled")
+  isPublished         Boolean @default(true) @map("is_published")
+
+  audioItems AudioItem[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([providerKey, externalMushafId])
+  @@index([creatorId])
+  @@index([isComplete])
+  @@index([isEnabled])
+  @@index([isPublished])
+  @@map("quran_mushafs")
+}
+
+// ------------------------------------------
+// Milestone 6: Admin Authentication & Audit Models
+// ------------------------------------------
+
+model AdminUser {
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  username            String    @unique
+  passwordHash        String    @map("password_hash")
+  totpSecret          String    @map("totp_secret")
+  isTotpEnabled       Boolean   @default(true) @map("is_totp_enabled")
+  recoveryCodes       String[]  @default([]) @map("recovery_codes")
+  failedLoginAttempts Int       @default(0) @map("failed_login_attempts")
+  lockoutUntil        DateTime? @map("lockout_until")
+  lastLoginAt         DateTime? @map("last_login_at")
+  lastTotpCounter     BigInt?   @map("last_totp_counter")
+
+  sessions  AdminSession[]
+  auditLogs AdminAuditLog[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("admin_users")
+}
+
+model AdminSession {
+  id            String    @id @default(cuid())
+  sessionToken  String    @unique @map("session_token")
+  adminUserId   String    @map("admin_user_id")
+  adminUser     AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  ipAddress     String?   @map("ip_address")
+  userAgent     String?   @map("user_agent")
+  isMfaVerified Boolean   @default(false) @map("is_mfa_verified")
+  expiresAt     DateTime  @map("expires_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([adminUserId])
+  @@index([expiresAt])
+  @@map("admin_sessions")
+}
+
+model AdminAuditLog {
+  id          String     @id @default(cuid())
+  adminUserId String?    @map("admin_user_id")
+  adminUser   AdminUser? @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+  action      String
+  entityType  String     @map("entity_type")
+  entityId    String?    @map("entity_id")
+  details     Json?
+  ipAddress   String?    @map("ip_address")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([action])
+  @@index([entityType, entityId])
+  @@index([adminUserId])
+  @@index([createdAt])
+  @@map("admin_audit_logs")
+}
+
+// ------------------------------------------
+// Music-Free (Vocals-Only AI Separation) Domain Models
+// ------------------------------------------
+
+model MusicFreeJob {
+  id                      String                   @id @default(cuid())
+  sourceType              MusicFreeSourceType      @default(CATALOG_ITEM) @map("source_type")
+  catalogItemId           String?                  @map("catalog_item_id")
+  catalogItem             AudioItem?               @relation(fields: [catalogItemId], references: [id], onDelete: SetNull)
+  sourceFingerprint       String                   @map("source_fingerprint")
+  cacheKey                String                   @map("cache_key")
+  permissionScope         MusicFreePermissionScope @default(SESSION_PRIVATE) @map("permission_scope")
+  sessionTokenHash        String?                  @map("session_token_hash")
+  modelPreset             String                   @default("vocal_clean") @map("model_preset")
+  modelVersion            String                   @default("0.48.0") @map("model_version")
+  outputFormat            String                   @default("audio/mpeg") @map("output_format")
+  outputBitrate           String?                  @default("256k") @map("output_bitrate")
+  processingConfig        Json?                    @map("processing_config")
+  status                  MusicFreeJobStatus       @default(QUEUED)
+  progressStage           String?                  @map("progress_stage")
+  progressPercent         Int?                     @default(0) @map("progress_percent")
+  workerId                String?                  @map("worker_id")
+  leaseExpiresAt          DateTime?                @map("lease_expires_at")
+  heartbeatAt             DateTime?                @map("heartbeat_at")
+  retryCount              Int                      @default(0) @map("retry_count")
+  maxRetries              Int                      @default(3) @map("max_retries")
+  errorCode               String?                  @map("error_code")
+  errorMessage            String?                  @map("error_message")
+  inputStorageKey         String?                  @map("input_storage_key")
+  originalFilename        String?                  @map("original_filename")
+  originalFileSizeBytes   BigInt?                  @map("original_file_size_bytes")
+  originalDurationSeconds Float?                   @map("original_duration_seconds")
+  queuedAt                DateTime                 @default(now()) @map("queued_at")
+  startedAt               DateTime?                @map("started_at")
+  completedAt             DateTime?                @map("completed_at")
+  expiresAt               DateTime?                @map("expires_at")
+  resultAssetId           String?                  @map("result_asset_id")
+  resultAsset             MusicFreeAsset?          @relation(fields: [resultAssetId], references: [id], onDelete: SetNull)
+
+  // Telegram Notifications
+  telegramChatId             String?                  @map("telegram_chat_id")
+  telegramUsername           String?                  @map("telegram_username")
+  telegramLanguage           String?                  @default("ar") @map("telegram_language")
+  telegramNotificationSent   Boolean                  @default(false) @map("telegram_notification_sent")
+  telegramNotificationSentAt DateTime?                @map("telegram_notification_sent_at")
+
+  // Secure cross-device / cross-browser expiring claim token (e.g. from Telegram button)
+  claimToken                 String?                  @unique @map("claim_token")
+  claimTokenExpiresAt        DateTime?                @map("claim_token_expires_at")
+
+  // Authenticated User Identity
+  userId                     String?                  @map("user_id")
+  user                       User?                    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  createdAt               DateTime                 @default(now()) @map("created_at")
+  updatedAt               DateTime                 @updatedAt @map("updated_at")
+
+  @@index([status, leaseExpiresAt])
+  @@index([status, queuedAt])
+  @@index([cacheKey, status])
+  @@index([sourceFingerprint])
+  @@index([sessionTokenHash, status])
+  @@index([userId, status])
+  @@index([catalogItemId])
+  @@index([resultAssetId])
+  @@index([createdAt])
+  @@map("music_free_jobs")
+}
+
+model MusicFreeAsset {
+  id                   String                   @id @default(cuid())
+  cacheKey             String                   @unique @map("cache_key")
+  sourceFingerprint    String                   @map("source_fingerprint")
+  permissionScope      MusicFreePermissionScope @default(SESSION_PRIVATE) @map("permission_scope")
+  sessionTokenHash     String?                  @map("session_token_hash")
+  
+  // Authenticated User Identity
+  userId               String?                  @map("user_id")
+  user                 User?                    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  sourceType           MusicFreeSourceType      @default(CATALOG_ITEM) @map("source_type")
+  sourceCatalogItemId  String?                  @map("source_catalog_item_id")
+  sourceTitle          String                   @map("source_title")
+  sourceTitleAr        String?                  @map("source_title_ar")
+  creatorName          String?                  @map("creator_name")
+  artworkUrl           String?                  @map("artwork_url")
+  storageKey           String                   @map("storage_key")
+  format               String                   @default("audio/mpeg")
+  durationSeconds      Float                    @map("duration_seconds")
+  fileSizeBytes        BigInt                   @map("file_size_bytes")
+  sampleRate           Int?                     @map("sample_rate")
+  channels             Int?                     @map("channels")
+  modelPreset          String                   @map("model_preset")
+  modelVersion         String                   @map("model_version")
+  processingConfig     Json?                    @map("processing_config")
+  isDownloadPermitted  Boolean                  @default(true) @map("is_download_permitted")
+  accessCount          Int                      @default(1) @map("access_count")
+  lastAccessedAt       DateTime                 @default(now()) @map("last_accessed_at")
+  jobs                 MusicFreeJob[]
+  createdAt            DateTime                 @default(now()) @map("created_at")
+  updatedAt            DateTime                 @updatedAt @map("updated_at")
+
+  @@index([sourceFingerprint])
+  @@index([sessionTokenHash])
+  @@index([userId])
+  @@index([permissionScope])
+  @@index([lastAccessedAt])
+  @@map("music_free_assets")
+}
+
+model MusicFreeInviteCode {
+  id                    String    @id @default(cuid())
+  codeHash              String    @unique @map("code_hash")
+  codePrefix            String    @map("code_prefix")
+  label                 String?
+  isActive              Boolean   @default(true) @map("is_active")
+  redeemedAt            DateTime? @map("redeemed_at")
+  redeemedByUserId      String?   @map("redeemed_by_user_id")
+  redeemedByUser        User?     @relation(fields: [redeemedByUserId], references: [id], onDelete: SetNull)
+  redeemedSessionHash   String?   @map("redeemed_session_hash")
+  expiresAt             DateTime? @map("expires_at")
+  createdByAdminId      String?   @map("created_by_admin_id")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@index([redeemedByUserId])
+  @@index([isActive, redeemedAt])
+  @@index([expiresAt])
+  @@map("music_free_invite_codes")
+}
+
+// ------------------------------------------
+// Telegram Bot & Notification Domain Models
+// ------------------------------------------
+
+model TelegramNotificationToken {
+  id               String    @id @default(cuid())
+  token            String    @unique
+  jobId            String    @map("job_id")
+  sessionTokenHash String    @map("session_token_hash")
+  chatId           String?   @map("chat_id")
+  language         String    @default("ar")
+  isUsed           Boolean   @default(false) @map("is_used")
+  expiresAt        DateTime  @map("expires_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  @@index([jobId])
+  @@index([sessionTokenHash])
+  @@map("telegram_notification_tokens")
+}
+
+model TelegramUserSubscription {
+  id               String    @id @default(cuid())
+  sessionTokenHash String    @unique @map("session_token_hash")
+  chatId           String    @map("chat_id")
+  telegramUsername String?   @map("telegram_username")
+  language         String    @default("ar")
+  isEnabled        Boolean   @default(true) @map("is_enabled")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@index([chatId])
+  @@map("telegram_user_subscriptions")
+}
+
+// ------------------------------------------
+// User Identity & Quota Domain Models
+// ------------------------------------------
+
+enum UserRole {
+  USER
+  PREMIUM_USER
+  BANNED
+}
+
+model User {
+  id               String        @id @default(cuid())
+  telegramId       BigInt        @unique @map("telegram_id")
+  username         String?
+  firstName        String?       @map("first_name")
+  lastName         String?       @map("last_name")
+  photoUrl         String?       @map("photo_url")
+  role             UserRole      @default(USER)
+
+  isActive         Boolean       @default(true) @map("is_active")
+  isSuspended      Boolean       @default(false) @map("is_suspended")
+  suspensionReason String?       @map("suspension_reason")
+
+  lastActiveAt     DateTime?     @map("last_active_at")
+  lastLoginAt      DateTime?     @map("last_login_at")
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+
+  sessions         UserSession[]
+  quota            UserQuota?
+  musicFreeJobs    MusicFreeJob[]
+  musicFreeAssets  MusicFreeAsset[]
+  musicFreeInvites MusicFreeInviteCode[]
+
+  @@index([telegramId])
+  @@index([lastActiveAt])
+  @@map("users")
+}
+
+model UserSession {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique @map("session_token")
+  userId       String   @map("user_id")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ipAddress    String?  @map("ip_address")
+  userAgent    String?  @map("user_agent")
+  expiresAt    DateTime @map("expires_at")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("user_sessions")
+}
+
+model UserQuota {
+  id                         String   @id @default(cuid())
+  userId                     String   @unique @map("user_id")
+  user                       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Daily quota: e.g. 1800s (30 mins)
+  dailyDurationSecondsLimit   Int      @default(1800) @map("daily_duration_seconds_limit")
+  dailyDurationSecondsUsed    Int      @default(0) @map("daily_duration_seconds_used")
+  dailyResetAt               DateTime @default(now()) @map("daily_reset_at")
+
+  // Concurrency & Processing History
+  maxConcurrentJobs          Int      @default(1) @map("max_concurrent_jobs")
+  activeJobsCount            Int      @default(0) @map("active_jobs_count")
+  totalJobsCompleted         Int      @default(0) @map("total_jobs_completed")
+  totalAudioSecondsProcessed Int      @default(0) @map("total_audio_seconds_processed")
+
+  updatedAt                  DateTime @updatedAt @map("updated_at")
+
+  @@map("user_quotas")
+}
+
+// ------------------------------------------
+// Privacy-Preserving Daily Platform Metrics
+// ------------------------------------------
+
+model ListenerEvent {
+  id        String   @id @default(cuid())
+  event     String
+  page      String
+  device    String
+  detail    String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("listener_events")
+}
+
+model ListenerFeedback {
+  id        String   @id @default(cuid())
+  kind      String
+  page      String
+  device    String
+  message   String
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("listener_feedback")
+}
+
+model DailyPlatformMetric {
+  id                        String   @id @default(cuid())
+  date                      DateTime @unique @db.Date
+  uniqueVisitorsCount       Int      @default(0) @map("unique_visitors_count")
+  totalAudioStreams         Int      @default(0) @map("total_audio_streams")
+  newTelegramRegistrations  Int      @default(0) @map("new_telegram_registrations")
+  activeTelegramUsers       Int      @default(0) @map("active_telegram_users")
+  musicFreeJobsCount        Int      @default(0) @map("music_free_jobs_count")
+  musicFreeMinutesProcessed Float    @default(0.0) @map("music_free_minutes_processed")
+  createdAt                 DateTime @default(now()) @map("created_at")
+
+  @@map("daily_platform_metrics")
+}

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="cat-radio-bg" cx="70%" cy="30%" r="90%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="45%" stop-color="#022c22" />
+      <stop offset="80%" stop-color="#011812" />
+      <stop offset="100%" stop-color="#000d09" />
+    </radialGradient>
+
+    <!-- Emerald Highlight Gradient -->
+    <linearGradient id="radio-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Gold Gradient -->
+    <linearGradient id="radio-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="40%" stop-color="#f59e0b" />
+      <stop offset="80%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <!-- Shadow & Glow -->
+    <filter id="cat-shadow-radio" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="500" rx="24" fill="url(#cat-radio-bg)" />
+
+  <!-- Outer Ambient Glow -->
+  <circle cx="620" cy="220" r="260" fill="#10b981" opacity="0.14" />
+
+  <!-- Subtle Islamic Geometry Lines -->
+  <g stroke="#10b981" stroke-opacity="0.08" stroke-width="1.2" fill="none">
+    <circle cx="620" cy="240" r="220" />
+    <circle cx="620" cy="240" r="180" stroke-dasharray="6 8" />
+    <circle cx="620" cy="240" r="140" />
+    <circle cx="620" cy="240" r="100" stroke-dasharray="4 6" />
+    <line x1="400" y1="240" x2="840" y2="240" />
+    <line x1="620" y1="20" x2="620" y2="460" />
+  </g>
+
+  <!-- Right Motif: Sacred 8-Pointed Star & Radio Broadcast Beacon -->
+  <g transform="translate(620, 240)" filter="url(#cat-shadow-radio)">
+    <!-- 8-Pointed Star Rosette -->
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#062d20" stroke="url(#radio-gold)" stroke-width="2.5" />
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#062d20" stroke="url(#radio-gold)" stroke-width="2.5"
+          transform="rotate(45)" opacity="0.9" />
+
+    <!-- Inner Circle with Emerald Rim -->
+    <circle cx="0" cy="0" r="85" fill="#031f15" stroke="url(#radio-emerald)" stroke-width="2" />
+    <circle cx="0" cy="0" r="75" fill="#01130d" stroke="url(#radio-gold)" stroke-width="1.5" />
+
+    <!-- Antenna / Minaret Tower Beacon -->
+    <line x1="0" y1="-30" x2="0" y2="26" stroke="url(#radio-gold)" stroke-width="3.5" stroke-linecap="round" />
+    <circle cx="0" cy="-32" r="5" fill="#34d399" />
+    <circle cx="0" cy="-32" r="8" fill="none" stroke="#34d399" stroke-width="1.5" opacity="0.7" />
+
+    <!-- Concentric Broadcast Waves -->
+    <path d="M -16 -18 A 20 20 0 0 0 -16 12" fill="none" stroke="url(#radio-gold)" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 16 -18 A 20 20 0 0 1 16 12" fill="none" stroke="url(#radio-gold)" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M -26 -28 A 34 34 0 0 0 -26 22" fill="none" stroke="url(#radio-emerald)" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+    <path d="M 26 -28 A 34 34 0 0 1 26 22" fill="none" stroke="url(#radio-emerald)" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+    <path d="M -36 -38 A 48 48 0 0 0 -36 32" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.6" />
+    <path d="M 36 -38 A 48 48 0 0 1 36 32" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.6" />
+
+    <!-- Equalizer Base -->
+    <g fill="#10b981" opacity="0.85">
+      <rect x="-18" y="32" width="3" height="10" rx="1.5" />
+      <rect x="-10" y="28" width="3" height="14" rx="1.5" />
+      <rect x="-2" y="24" width="4" height="18" rx="2" fill="url(#radio-gold)" />
+      <rect x="7" y="28" width="3" height="14" rx="1.5" />
+      <rect x="15" y="32" width="3" height="10" rx="1.5" />
+    </g>
+  </g>
+</svg>

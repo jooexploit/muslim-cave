@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="cat-nasheeds-bg" cx="70%" cy="30%" r="90%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="40%" stop-color="#0f172a" />
+      <stop offset="75%" stop-color="#070a14" />
+      <stop offset="100%" stop-color="#020308" />
+    </radialGradient>
+
+    <!-- Celestial Cyan / Melodic Gradient -->
+    <linearGradient id="nasheed-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a5f3fc" />
+      <stop offset="40%" stop-color="#38bdf8" />
+      <stop offset="80%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+
+    <!-- Melodic Mint Accent -->
+    <linearGradient id="nasheed-mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <!-- Card Shadow -->
+    <filter id="cat-shadow-nasheeds" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+
+    <filter id="nasheed-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="500" rx="24" fill="url(#cat-nasheeds-bg)" />
+
+  <!-- Outer Cyan Ambient Glow -->
+  <circle cx="620" cy="220" r="260" fill="#38bdf8" opacity="0.16" />
+
+  <!-- Harmonic Resonance Rings -->
+  <g stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1.2" fill="none">
+    <circle cx="620" cy="240" r="220" />
+    <circle cx="620" cy="240" r="180" stroke-dasharray="6 8" />
+    <circle cx="620" cy="240" r="140" />
+    <circle cx="620" cy="240" r="100" stroke-dasharray="4 6" />
+    <line x1="400" y1="240" x2="840" y2="240" />
+    <line x1="620" y1="20" x2="620" y2="460" />
+    <line x1="464" y1="84" x2="776" y2="396" />
+    <line x1="464" y1="396" x2="776" y2="84" />
+  </g>
+
+  <!-- Right Motif: Acoustic Harmonic Soundwave Medallion -->
+  <g transform="translate(620, 240)" filter="url(#cat-shadow-nasheeds)">
+    <!-- Rosette Frame -->
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#312e81" stroke="url(#nasheed-cyan)" stroke-width="2.5" />
+    <rect x="-110" y="-110" width="220" height="220" rx="18"
+          fill="#312e81" stroke="url(#nasheed-cyan)" stroke-width="2.5"
+          transform="rotate(45)" opacity="0.9" />
+
+    <!-- Inner Disc -->
+    <circle cx="0" cy="0" r="85" fill="#1e1b4b" stroke="url(#nasheed-mint)" stroke-width="2" />
+    <circle cx="0" cy="0" r="75" fill="#080720" stroke="url(#nasheed-cyan)" stroke-width="1.5" />
+
+    <!-- Pure Acoustic Voice Equalizer Waves (Instrument-Free Vocal Choirs) -->
+    <g fill="url(#nasheed-cyan)">
+      <rect x="-35" y="-12" width="4" height="24" rx="2" />
+      <rect x="-25" y="-24" width="4" height="48" rx="2" fill="url(#nasheed-mint)" />
+      <rect x="-15" y="-36" width="4" height="72" rx="2" />
+      <rect x="-5" y="-46" width="4" height="92" rx="2" fill="url(#nasheed-mint)" />
+      <rect x="5" y="-38" width="4" height="76" rx="2" />
+      <rect x="15" y="-26" width="4" height="52" rx="2" fill="url(#nasheed-mint)" />
+      <rect x="25" y="-14" width="4" height="28" rx="2" />
+      <rect x="35" y="-8" width="4" height="16" rx="2" fill="url(#nasheed-mint)" />
+    </g>
+
+    <!-- Concentric Vocal Harmonic Rings -->
+    <circle cx="0" cy="0" r="58" fill="none" stroke="#a5f3fc" stroke-width="1.5" stroke-dasharray="3 4" stroke-opacity="0.5" />
+  </g>
+
+</g>
+</svg>
